@@ -140,7 +140,7 @@ rather than staying silent.
 | Decision records | None yet; decisions come from the user. |
 | `<project-docs>` (`ai/06`) | Here `ai/` is the kit's source, changed through pull requests (§ Developing the kit). The kit's own docs are the root `README.md` and `ai/README.md`; `lessons/` is the inbox for candidate rules. No `docs/` yet. |
 | Status doc (rule 5) | Root `README.md` (what the kit is, how to install it); `ai/README.md` describes the kit's contents. |
-| Generated baselines (rule 3) | `flake.lock` — update only on request, in its own commit. |
+| Generated baselines (rule 3) | `.tack/pins.lock.json` (the nixpkgs pin, managed by tack) — update only on request, in its own commit. |
 | `<read-back>` (`ai/10`) | none: the kit stores nothing and has no tests yet. |
 | `<floors>` (`ai/11`) | none: nothing is measured yet (no tests, no linted code beyond two shell scripts). |
 | `<exemptions>` (`ai/11`) | none: no gate takes exemptions. |
@@ -156,7 +156,7 @@ rather than staying silent.
   Linux and macOS on x86_64 and aarch64). Enter it with `nix develop`.
 - Add tools to `devShells.default` in `flake.nix` rather than installing them
   globally, then re-enter the shell.
-- Refresh the lock with `nix flake update` only when asked, in its own commit
+- Refresh the lock with `tack update` only when asked, in its own commit
   (Bindings: generated baselines).
 - Test changes to `ai/sync.sh` or `install.sh` against a scratch repository,
   never against a real adopter.
